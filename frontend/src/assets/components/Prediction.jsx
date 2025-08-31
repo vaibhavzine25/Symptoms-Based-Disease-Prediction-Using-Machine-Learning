@@ -9,6 +9,18 @@ const Prediction = ({ prediction }) => {
   const showNotice =
     firstDiseaseProbability !== null && firstDiseaseProbability > 0.3;
 
+  const consultDoctor = prediction.length > 0 ? prediction[0].consult_doctor : null;
+
+  const getConsultationMessage = () => {
+    if (!showNotice) return "No immediate concern";
+
+    if (consultDoctor && consultDoctor !== "other") {
+      return `Consult a ${consultDoctor}`;
+    }
+
+    return "Consult a doctor";
+  };
+
   return (
     <>
       <div className="bg-teal-50 h-full mt-1 flex flex-col justify-evenly rounded-lg p-1 ">
@@ -24,7 +36,7 @@ const Prediction = ({ prediction }) => {
           ))}
       </div>
       <div className=" p-2 bg-violet-100 mt-1 rounded-md uppercase text-center">
-        {showNotice ? "consult a doctor" : "No immediate concern"}
+        {getConsultationMessage()}
       </div>
     </>
   );
